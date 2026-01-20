@@ -12,6 +12,7 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'Page', importPath: 'com.tencent.kuikly.core.annotations.Page', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly annotation' },
   
   // Base classes
+  { trigger: 'PagerScope', importPath: 'com.tencent.kuikly.core.base.PagerScope', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly base' },
   { trigger: 'Animation', importPath: 'com.tencent.kuikly.core.base.Animation', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly base' },
   { trigger: 'ComposeAttr', importPath: 'com.tencent.kuikly.core.base.ComposeAttr', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly base' },
   { trigger: 'ComposeEvent', importPath: 'com.tencent.kuikly.core.base.ComposeEvent', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly base' },
@@ -134,7 +135,12 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'vif({}){\n\n}', importPath: 'com.tencent.kuikly.core.directives.vif', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly directive' },
   
   // Layout
+  { trigger: 'FlexAlign', importPath: 'com.tencent.kuikly.core.layout.FlexAlign', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
   { trigger: 'FlexDirection', importPath: 'com.tencent.kuikly.core.layout.FlexDirection', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
+  { trigger: 'FlexJustifyContent', importPath: 'com.tencent.kuikly.core.layout.FlexJustifyContent', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
+
+  // Frame
+  { trigger: 'Frame', importPath: 'com.tencent.kuikly.core.layout.Frame', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly frame' },
   
   // Log
   { trigger: 'KLog', importPath: 'com.tencent.kuikly.core.log.KLog', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly log' },
@@ -161,7 +167,19 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'Modal', importPath: 'com.tencent.kuikly.core.views.Modal', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
   { trigger: 'Text', importPath: 'com.tencent.kuikly.core.views.Text', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
   { trigger: 'TextView', importPath: 'com.tencent.kuikly.core.views.TextView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
-  { trigger: 'View', importPath: 'com.tencent.kuikly.core.views.View', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' }
+  { trigger: 'View', importPath: 'com.tencent.kuikly.core.views.View', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+  { trigger: 'Hover', importPath: 'com.tencent.kuikly.core.views.Hover', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+
+  // Kotlin
+  { trigger: 'Random', importPath: 'kotlin.random.Random', kind: vscode.CompletionItemKind.Class, detail: 'Kotlin' },
+
+  // WG Components
+  { trigger: 'WGImage', importPath: 'com.truedian.wg.components.organism.image.WGImage', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  
+  // WG Types
+  { trigger: "WGColor", importPath: 'com.truedian.wg.components.constants.WGColor', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
+  { trigger: 'WGFont', importPath: 'com.truedian.wg.components.constants.WGFont', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
+  { trigger: 'applyTextStyle', importPath: 'com.truedian.wg.components.constants.applyTextStyle', kind: vscode.CompletionItemKind.Function, detail: 'WG Types' }
 ]
 
 export function activate(context: vscode.ExtensionContext) {

@@ -2,7 +2,7 @@
   "name": "kuikly-auto-import",
   "displayName": "Kuikly Auto Import",
   "description": "Smartly adds necessary imports for kuiklyUI, e.g. vif, vbind, vfor, bindValueChange, ViewBuilder, etc.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "archie-xing",
   "engines": {
     "vscode": "^1.105.0"
