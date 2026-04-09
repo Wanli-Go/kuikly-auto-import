@@ -122,7 +122,9 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'Skew', importPath: 'com.tencent.kuikly.core.base.Skew', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly base' },
 
   // Events
-  { trigger: 'layoutFrameDidChange', importPath: 'com.tencent.kuikly.core.base.event.layoutFrameDidChange', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly event' },
+  { trigger: 'layoutFrameDidChange', importPath: 'com.tencent.kuikly.core.base.event.layoutFrameDidChange', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly events' },
+  { trigger: 'PanGestureParams', importPath: 'com.tencent.kuikly.core.base.event.PanGestureParams', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly events' },
+  { trigger: 'willAppear', importPath: 'com.tencent.kuikly.core.base.event.willAppear', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly events' },
   
   // Coroutines
   { trigger: 'launch', importPath: 'com.tencent.kuikly.core.coroutines.launch', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly coroutine' },
@@ -135,8 +137,8 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'vif({}){\n\n}', importPath: 'com.tencent.kuikly.core.directives.vif', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly directive' },
   
   // Layout
-  { trigger: 'FlexAlign', importPath: 'com.tencent.kuikly.core.layout.FlexAlign', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
   { trigger: 'FlexDirection', importPath: 'com.tencent.kuikly.core.layout.FlexDirection', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
+  { trigger: 'FlexAlign', importPath: 'com.tencent.kuikly.core.layout.FlexAlign', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
   { trigger: 'FlexJustifyContent', importPath: 'com.tencent.kuikly.core.layout.FlexJustifyContent', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly layout' },
 
   // Frame
@@ -152,34 +154,176 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'JSONObject', importPath: 'com.tencent.kuikly.core.nvi.serialization.json.JSONObject', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly JSON' },
   
   // Reactive
-  { trigger: 'bindValueChange', importPath: 'com.tencent.kuikly.core.reactive.ReactiveObserver.Companion.bindValueChange', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly reactive' },
   { trigger: 'observable', importPath: 'com.tencent.kuikly.core.reactive.handler.observable', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly reactive' },
+  { trigger: 'observableSet', importPath: 'com.tencent.kuikly.core.reactive.handler.observableSet', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly reactive' },
   { trigger: 'observableList', importPath: 'com.tencent.kuikly.core.reactive.handler.observableList', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly reactive' },
   
   // Timer
   { trigger: 'setTimeout', importPath: 'com.tencent.kuikly.core.timer.setTimeout', kind: vscode.CompletionItemKind.Function, detail: 'Kuikly timer' },
   
   // Views
-  { trigger: 'FooterRefreshState', importPath: 'com.tencent.kuikly.core.views.FooterRefreshState', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly view' },
+  { trigger: 'View', importPath: 'com.tencent.kuikly.core.views.View', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+  { trigger: 'Text', importPath: 'com.tencent.kuikly.core.views.Text', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
   { trigger: 'Image', importPath: 'com.tencent.kuikly.core.views.Image', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
   { trigger: 'Input', importPath: 'com.tencent.kuikly.core.views.Input', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
-  { trigger: 'InputView', importPath: 'com.tencent.kuikly.core.views.InputView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
-  { trigger: 'Modal', importPath: 'com.tencent.kuikly.core.views.Modal', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
-  { trigger: 'Text', importPath: 'com.tencent.kuikly.core.views.Text', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
-  { trigger: 'TextView', importPath: 'com.tencent.kuikly.core.views.TextView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
-  { trigger: 'View', importPath: 'com.tencent.kuikly.core.views.View', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
   { trigger: 'Hover', importPath: 'com.tencent.kuikly.core.views.Hover', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+  { trigger: "PageList", importPath: 'com.tencent.kuikly.core.views.PageList', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+  { trigger: "Scroller", importPath: 'com.tencent.kuikly.core.views.Scroller', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+  { trigger: 'FooterRefreshState', importPath: 'com.tencent.kuikly.core.views.FooterRefreshState', kind: vscode.CompletionItemKind.Enum, detail: 'Kuikly view' },
+  { trigger: 'Modal', importPath: 'com.tencent.kuikly.core.views.Modal', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly view' },
+
+  // Internal Views
+  { trigger: 'DivView', importPath: 'com.tencent.kuikly.core.views.DivView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
+  { trigger: 'TextView', importPath: 'com.tencent.kuikly.core.views.TextView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
+  { trigger: 'ImageView', importPath: 'com.tencent.kuikly.core.views.ImageView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
+  { trigger: 'InputView', importPath: 'com.tencent.kuikly.core.views.InputView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
+  { trigger: 'HoverView', importPath: 'com.tencent.kuikly.core.views.HoverView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
+  { trigger: 'ScrollerView', importPath: 'com.tencent.kuikly.core.views.ScrollerView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
+  { trigger: 'PageListView', importPath: 'com.tencent.kuikly.core.views.PageListView', kind: vscode.CompletionItemKind.Class, detail: 'Kuikly internal view' },
 
   // Kotlin
   { trigger: 'Random', importPath: 'kotlin.random.Random', kind: vscode.CompletionItemKind.Class, detail: 'Kotlin' },
 
-  // WG Components
-  { trigger: 'WGImage', importPath: 'com.truedian.wg.components.organism.image.WGImage', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  // WG Base
+  { trigger: 'BasePager', importPath: 'com.truedian.wg.core.base.page.BasePager', kind: vscode.CompletionItemKind.Class, detail: 'WG Base' },
+  { trigger: 'BaseVisuals', importPath: 'com.truedian.wg.core.components.visuals.BaseVisuals', kind: vscode.CompletionItemKind.Class, detail: 'WG Base' },
+  { trigger: 'wg', importPath: 'com.truedian.wg.core.router.wg', kind: vscode.CompletionItemKind.Module, detail: 'WG Base' },
+  { trigger: 'AppConfig', importPath: 'com.truedian.wg.core.config.AppConfig', kind: vscode.CompletionItemKind.Class, detail: 'WG Base' },
+
+  // WG Components - Foundation
+  { trigger: 'WGButton', importPath: 'com.truedian.wg.core.components.foundation.wgButton.WGButton', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'WGSwitch', importPath: 'com.truedian.wg.core.components.foundation.wgSwitch.WGSwitch', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'WGCheckBox', importPath: 'com.truedian.wg.core.components.foundation.checkbox.WGCheckBox', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Radio', importPath: 'com.truedian.wg.core.components.foundation.checkbox.Radio', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Icon', importPath: 'com.truedian.wg.core.components.foundation.icon.Icon', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Search', importPath: 'com.truedian.wg.core.components.foundation.search.Search', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'SearchRightSlot', importPath: 'com.truedian.wg.core.components.foundation.search.SearchRightSlot', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'SafeAreaContainer', importPath: 'com.truedian.wg.core.components.foundation.safeArea.SafeAreaContainer', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+
+  // WG Components - Molecular
+  { trigger: 'Cell', importPath: 'com.truedian.wg.core.components.molecular.cell.Cell', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Badge', importPath: 'com.truedian.wg.core.components.molecular.badge.Badge', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Tag', importPath: 'com.truedian.wg.core.components.molecular.tag.Tag', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'BaseTag', importPath: 'com.truedian.wg.core.components.molecular.tag.BaseTag', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'KTag', importPath: 'com.truedian.wg.core.components.molecular.tag.KTag', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'KMiniTag', importPath: 'com.truedian.wg.core.components.molecular.tag.KMiniTag', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBar', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBar', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBarWithActions', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarWithActions', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBarWithBackButton', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarWithBackButton', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBarWithCloseButton', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarWithCloseButton', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBarWithSearchButton', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarWithSearchButton', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBarButton', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarButton', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'NavBarActionButton', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarActionButton', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'KPush', importPath: 'com.truedian.wg.core.components.molecular.push.KPush', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Link', importPath: 'com.truedian.wg.core.components.molecular.link.Link', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Footer', importPath: 'com.truedian.wg.core.components.molecular.footer.Footer', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Footer0', importPath: 'com.truedian.wg.core.components.molecular.footer.Footer0', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Footer50', importPath: 'com.truedian.wg.core.components.molecular.footer.Footer50', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Footer100', importPath: 'com.truedian.wg.core.components.molecular.footer.Footer100', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Footer_error', importPath: 'com.truedian.wg.core.components.molecular.footer.Footer_error', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ActionArea', importPath: 'com.truedian.wg.core.components.molecular.actionArea.ActionArea', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Breadcrumb', importPath: 'com.truedian.wg.core.components.molecular.breadcrumb.Breadcrumb', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Form', importPath: 'com.truedian.wg.core.components.molecular.form.Form', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'FormBody', importPath: 'com.truedian.wg.core.components.molecular.form.FormBody', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'InputSimple', importPath: 'com.truedian.wg.core.components.molecular.input_simple.InputSimple', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Spacer', importPath: 'com.truedian.wg.core.components.molecular.spacer.Spacer', kind: vscode.CompletionItemKind.Function, detail: 'WG Component' },
+  { trigger: 'WGView', importPath: 'com.truedian.wg.core.components.molecular.custom.WGView', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'LoadMoreItemView', importPath: 'com.truedian.wg.core.components.molecular.loadMore.LoadMoreItemView', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+
+  // WG Components - Organism
+  { trigger: 'WGImage', importPath: 'com.truedian.wg.core.components.organism.image.WGImage', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'WGVideo', importPath: 'com.truedian.wg.core.components.organism.video.WGVideo', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'EChart', importPath: 'com.truedian.wg.core.components.organism.charts.EChart', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Dialog', importPath: 'com.truedian.wg.core.components.organism.dialog.Dialog', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'DialogContainer', importPath: 'com.truedian.wg.core.components.organism.dialogUtil.DialogContainer', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ActionSheet', importPath: 'com.truedian.wg.core.components.organism.actionSheet.ActionSheet', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ActionSheetSelect', importPath: 'com.truedian.wg.core.components.organism.actionSheet.ActionSheetSelect', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ActionBar', importPath: 'com.truedian.wg.core.components.organism.actionbar.ActionBar', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'SideBar', importPath: 'com.truedian.wg.core.components.organism.sidebar.SideBar', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'TabBar', importPath: 'com.truedian.wg.core.components.organism.tabbar.TabBar', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'TabBarMini', importPath: 'com.truedian.wg.core.components.organism.tabbar.TabBarMini', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'KToast', importPath: 'com.truedian.wg.core.components.organism.toast.KToast', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'KToastAction', importPath: 'com.truedian.wg.core.components.organism.toast.KToastAction', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'PopOver', importPath: 'com.truedian.wg.core.components.organism.popover.PopOver', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'PopViewSelect', importPath: 'com.truedian.wg.core.components.organism.popview.PopViewSelect', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'InputText', importPath: 'com.truedian.wg.core.components.organism.input.InputText', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'InputNumber', importPath: 'com.truedian.wg.core.components.organism.input.InputNumber', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Counter', importPath: 'com.truedian.wg.core.components.organism.input.Counter', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Result', importPath: 'com.truedian.wg.core.components.organism.result.Result', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Result80', importPath: 'com.truedian.wg.core.components.organism.result.Result80', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Result80Search', importPath: 'com.truedian.wg.core.components.organism.result.Result80Search', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Result60', importPath: 'com.truedian.wg.core.components.organism.result.Result60', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Result40', importPath: 'com.truedian.wg.core.components.organism.result.Result40', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'Result40Search', importPath: 'com.truedian.wg.core.components.organism.result.Result40Search', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'SegmentControl', importPath: 'com.truedian.wg.core.components.organism.segmentcontrol.SegmentControl', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ModalFrame', importPath: 'com.truedian.wg.core.components.organism.modal.ModalFrame', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ModalFrameX', importPath: 'com.truedian.wg.core.components.organism.modal.ModalFrameX', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'CascadePicker', importPath: 'com.truedian.wg.core.components.organism.cascade.CascadePicker', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'ActionSidebar', importPath: 'com.truedian.wg.core.components.organism.filterPage.components.ActionSidebar', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+
+  // WG Internal Components - Foundation
+  { trigger: 'WGButtonView', importPath: 'com.truedian.wg.core.components.foundation.wgButton.WGButtonView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'WGSwitchView', importPath: 'com.truedian.wg.core.components.foundation.wgSwitch.WGSwitchView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'WGCheckBoxView', importPath: 'com.truedian.wg.core.components.foundation.checkbox.WGCheckBoxView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'RadioView', importPath: 'com.truedian.wg.core.components.foundation.checkbox.RadioView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'IconView', importPath: 'com.truedian.wg.core.components.foundation.icon.IconView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'SearchView', importPath: 'com.truedian.wg.core.components.foundation.search.SearchView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'SearchRightSlotView', importPath: 'com.truedian.wg.core.components.foundation.search.SearchRightSlotView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'SafeAreaContainerView', importPath: 'com.truedian.wg.core.components.foundation.safeArea.SafeAreaContainerView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+
+  // WG Internal Components - Molecular
+  { trigger: 'CellView', importPath: 'com.truedian.wg.core.components.molecular.cell.CellView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'BadgeView', importPath: 'com.truedian.wg.core.components.molecular.badge.BadgeView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'TagView', importPath: 'com.truedian.wg.core.components.molecular.tag.TagView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'BaseTagView', importPath: 'com.truedian.wg.core.components.molecular.tag.BaseTagView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'LegacyTagView', importPath: 'com.truedian.wg.core.components.molecular.tag.LegacyTagView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'MiniTagView', importPath: 'com.truedian.wg.core.components.molecular.tag.MiniTagView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'NavBarView', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'NavBarActionButtonView', importPath: 'com.truedian.wg.core.components.molecular.navbar.NavBarActionButtonView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'PushView', importPath: 'com.truedian.wg.core.components.molecular.push.PushView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'LinkView', importPath: 'com.truedian.wg.core.components.molecular.link.LinkView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'FooterView', importPath: 'com.truedian.wg.core.components.molecular.footer.FooterView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ActionAreaView', importPath: 'com.truedian.wg.core.components.molecular.actionArea.ActionAreaView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'BreadcrumbView', importPath: 'com.truedian.wg.core.components.molecular.breadcrumb.BreadcrumbView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'FormView', importPath: 'com.truedian.wg.core.components.molecular.form.FormView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'FormBodyView', importPath: 'com.truedian.wg.core.components.molecular.form.FormBodyView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'InputSimpleView', importPath: 'com.truedian.wg.core.components.molecular.input_simple.InputSimpleView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'WGDivView', importPath: 'com.truedian.wg.core.components.molecular.custom.WGDivView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+
+  // WG Internal Components - Organism
+  { trigger: 'WGImageView', importPath: 'com.truedian.wg.core.components.organism.image.WGImageView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'MVideoView', importPath: 'com.truedian.wg.core.components.organism.video.MVideoView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'EChartView', importPath: 'com.truedian.wg.core.components.organism.charts.EChartView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'DialogView', importPath: 'com.truedian.wg.core.components.organism.dialog.DialogView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ActionSheetView', importPath: 'com.truedian.wg.core.components.organism.actionSheet.ActionSheetView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ActionSheetSelectView', importPath: 'com.truedian.wg.core.components.organism.actionSheet.ActionSheetSelectView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ActionBarView', importPath: 'com.truedian.wg.core.components.organism.actionbar.ActionBarView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'SideBarView', importPath: 'com.truedian.wg.core.components.organism.sidebar.SideBarView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'TabBarView', importPath: 'com.truedian.wg.core.components.organism.tabbar.TabBarView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ToastView', importPath: 'com.truedian.wg.core.components.organism.toast.ToastView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ToastActionView', importPath: 'com.truedian.wg.core.components.organism.toast.ToastActionView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'InputTextView', importPath: 'com.truedian.wg.core.components.organism.input.InputTextView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'InputNumberView', importPath: 'com.truedian.wg.core.components.organism.input.InputNumberView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'CounterView', importPath: 'com.truedian.wg.core.components.organism.input.CounterView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ResultView', importPath: 'com.truedian.wg.core.components.organism.result.ResultView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'Result80View', importPath: 'com.truedian.wg.core.components.organism.result.Result80View', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'Result80SearchView', importPath: 'com.truedian.wg.core.components.organism.result.Result80SearchView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'Result60View', importPath: 'com.truedian.wg.core.components.organism.result.Result60View', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'Result40View', importPath: 'com.truedian.wg.core.components.organism.result.Result40View', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'Result40SearchView', importPath: 'com.truedian.wg.core.components.organism.result.Result40SearchView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'SegmentControlView', importPath: 'com.truedian.wg.core.components.organism.segmentcontrol.SegmentControlView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ModalFrameView', importPath: 'com.truedian.wg.core.components.organism.modal.ModalFrameView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ModalFrameXView', importPath: 'com.truedian.wg.core.components.organism.modal.ModalFrameXView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'CascadePickerView', importPath: 'com.truedian.wg.core.components.organism.cascade.CascadePickerView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'ActionSidebarView', importPath: 'com.truedian.wg.core.components.organism.filterPage.components.ActionSidebarView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
+  { trigger: 'HighlightTextView', importPath: 'com.truedian.wg.core.components.organism.filterPage.components.more.component.HighlightTextView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
   
   // WG Types
-  { trigger: "WGColor", importPath: 'com.truedian.wg.components.constants.WGColor', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
-  { trigger: 'WGFont', importPath: 'com.truedian.wg.components.constants.WGFont', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
-  { trigger: 'applyTextStyle', importPath: 'com.truedian.wg.components.constants.applyTextStyle', kind: vscode.CompletionItemKind.Function, detail: 'WG Types' }
+  { trigger: "WGColor", importPath: 'com.truedian.wg.core.components.constants.WGColor', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
+  { trigger: 'WGFont', importPath: 'com.truedian.wg.core.components.constants.WGFont', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
+  { trigger: 'applyTextStyle', importPath: 'com.truedian.wg.core.components.constants.applyTextStyle', kind: vscode.CompletionItemKind.Function, detail: 'WG Types' },
+  { trigger: 'ColorManager', importPath: 'com.truedian.wg.core.components.managers.ColorManager', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
+  { trigger: 'IconUnicodeManager', importPath: 'com.truedian.wg.core.components.managers.IconUnicodeManager', kind: vscode.CompletionItemKind.Class, detail: 'WG Types' },
 ]
 
 export function activate(context: vscode.ExtensionContext) {
