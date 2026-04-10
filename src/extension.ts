@@ -260,6 +260,7 @@ const KUIKLY_IMPORTS: KuiklyImport[] = [
   { trigger: 'ModalFrameX', importPath: 'com.truedian.wg.core.components.organism.modal.ModalFrameX', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
   { trigger: 'CascadePicker', importPath: 'com.truedian.wg.core.components.organism.cascade.CascadePicker', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
   { trigger: 'ActionSidebar', importPath: 'com.truedian.wg.core.components.organism.filterPage.components.ActionSidebar', kind: vscode.CompletionItemKind.Class, detail: 'WG Component' },
+  { trigger: 'renderList({}){\n\n}', importPath: 'com.truedian.wg.core.components.organism.list', kind: vscode.CompletionItemKind.Method, detail: 'WG Component' },
 
   // WG Internal Components - Foundation
   { trigger: 'WGButtonView', importPath: 'com.truedian.wg.core.components.foundation.wgButton.WGButtonView', kind: vscode.CompletionItemKind.Class, detail: 'WG Internal Component' },
